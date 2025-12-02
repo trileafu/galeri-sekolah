@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+    <h1 class="text-2xl font-bold mb-6">Edit Profil Sekolah</h1>
+    
+    <div class="bg-white shadow sm:rounded-lg p-6">
+        <form method="POST" enctype="multipart/form-data">
+            <div class="grid grid-cols-1 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Nama Sekolah / Judul Website</label>
+                    <input type="text" name="judul" value="{{ profile.judul }}" required class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md p-2 border">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Deskripsi / Sambutan</label>
+                    <textarea name="isi" rows="5" required class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md p-2 border">{{ profile.isi }}</textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Header Image (Optional)</label>
+                    {% if profile.header_image %}
+                    <div class="mb-2">
+                        <img src="{{ url_for('static', filename='uploads/' + profile.header_image) }}" class="h-32 w-auto object-cover rounded">
+                        <p class="text-xs text-gray-500">Current Image</p>
+                    </div>
+                    {% endif %}
+                    <input type="file" name="header_image" accept="image/*" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Peta Sekolah (Optional)</label>
+                    {% if profile.map_image %}
+                    <div class="mb-2">
+                        <img src="{{ url_for('static', filename='uploads/' + profile.map_image) }}" class="h-32 w-auto object-cover rounded">
+                        <p class="text-xs text-gray-500">Current Map</p>
+                    </div>
+                    {% endif %}
+                    <input type="file" name="map_image" accept="image/*" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Google Maps Embed Code (Optional)</label>
+                    <textarea name="google_maps_embed" rows="3" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md p-2 border" placeholder='<iframe src="https://www.google.com/maps/embed...'>{{ profile.google_maps_embed or '' }}</textarea>
+                    <p class="mt-1 text-sm text-gray-500">Paste the iframe code from Google Maps here. This will override the uploaded map image.</p>
+                </div>
+
+                <div>
+                    <button type="submit" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Simpan Perubahan
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
